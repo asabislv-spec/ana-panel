@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#141c33">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Ana Panel</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #141c33;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    iframe {
+      width: 100vw;
+      height: 100dvh;
+      border: none;
+      display: block;
+    }
+    .auth-btn {
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      z-index: 9999;
+      background: rgba(20, 28, 51, 0.78);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 11px;
+      text-decoration: none;
+      backdrop-filter: blur(4px);
+      opacity: 0.55;
+      transition: opacity 0.2s;
+    }
+    .auth-btn:active, .auth-btn:hover { opacity: 1; }
+  </style>
+</head>
+<body>
+  <iframe
+    src="https://script.google.com/macros/s/AKfycbyt_tPn2jeh5JuNlaZeCsCcXdZ9V1MZ-P4xOFuZ4jejwkzcgu_-vc71H8aCx_TUUZH69w/exec"
+    allow="camera; microphone; geolocation; clipboard-read; clipboard-write"
+    allowfullscreen>
+  </iframe>
+
+  <a class="auth-btn" href="https://script.google.com/macros/s/AKfycbyt_tPn2jeh5JuNlaZeCsCcXdZ9V1MZ-P4xOFuZ4jejwkzcgu_-vc71H8aCx_TUUZH69w/exec" target="_blank" rel="noopener">
+    Oturum Yenile
+  </a>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(console.error);
+      });
+    }
+  </script>
+</body>
+</html>
